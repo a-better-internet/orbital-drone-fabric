@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Drone Fabric V3.1</title>
+  <style>
+    /* =========================================================
+       ORBITAL DRONE FABRIC — "Cyber-Glass" Aesthetic
+       ========================================================= */
+
+    :root {
+      /* --- Palette: Deep Space & Neon --- */
+      --bg-dark: #09090b;
+      --bg-gradient-1: #1a103c;
+      --bg-gradient-2: #0f172a;
+      
+      --glass-panel: rgba(20, 25, 40, 0.65);
+      --glass-card: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-hot: #f43f5e;
+      
+      --font-tech: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* ---------- Global Reset & Background ---------- */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.15), transparent 40%),
+        linear-gradient(135deg, var(--bg-dark) 0%, #131220 100%);
+      font-family: var(--font-tech);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 3px);
+      opacity: 0.3;
+    }
+
+    /* ---------- Main Chassis ---------- */
+    .chassis {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 40px;
+      border-radius: 32px;
+      background: var(--glass-panel);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .chassis::after {
+      content: "";
+      position: absolute; top: 10%; left: 20%; right: 20%; bottom: 10%;
+      z-index: -1;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      filter: blur(80px);
+      opacity: 0.2;
+      border-radius: 50%;
+    }
+
+    /* ---------- Typography ---------- */
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin: 0 0 30px;
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      margin: 0 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+    }
+
+    .control-group {
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+
+    .val {
+      color: var(--accent-purple);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(0,0,0,0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0;
+    }
+
+    section:hover label { color: #cbd5e1; }
+    .mini { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ---------- Layout ---------- */
+    .header-row { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .minirow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+
+    /* ---------- Module Cards ---------- */
+    section {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    section:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-highlight);
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+
+    section::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+      opacity: 0.5;
+    }
+
+    /* ---------- SLIDERS ---------- */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 20px;
+      background: transparent;
+      cursor: pointer;
+      margin: 4px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    input[type=range]:focus { outline: none; }
+
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+      transition: background 0.3s;
+    }
+
+    input[type=range]:hover::-webkit-slider-runnable-track { background: rgba(255, 255, 255, 0.2); }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: var(--text-main);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      margin-top: -6px;
+      border: 2px solid rgba(0,0,0,0.5);
+      transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input[type=range]:active::-webkit-slider-thumb {
+      transform: scale(1.2);
+      background: var(--accent-cyan);
+      box-shadow: 0 0 20px var(--accent-cyan);
+    }
+
+    /* ---------- Buttons ---------- */
+    button {
+      appearance: none; border: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+      text-shadow: 0 0 8px rgba(255,255,255,0.5);
+      transform: translateY(-1px);
+    }
+    button:active { transform: translateY(1px); }
+
+    #startStop {
+      background: linear-gradient(135deg, var(--accent-purple), #4f46e5);
+      border: none;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+    }
+    #startStop:hover { background: linear-gradient(135deg, #a78bfa, #6366f1); }
+
+    .rec-btn.rec-active {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      color: white;
+      animation: pulseRed 1.5s infinite;
+    }
+    
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+      70% { box-shadow: 0 0 0 10px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .mini-btn { width: 100%; margin-top: 15px; font-size: 0.7rem; padding: 8px; }
+
+    /* ---------- XY Pad ---------- */
+    .xy { display: grid; grid-template-columns: 1fr 60px; gap: 20px; align-items: start; }
+    .xy-pad {
+      width: 100%; height: 200px;
+      background: #050505;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+      cursor: crosshair;
+    }
+    .xy-pad::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .xy-pad:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.3); }
+    .xy-sliders { display: flex; flex-direction: column; justify-content: center; }
+
+    /* ---------- Oscilloscope ---------- */
+    #scope {
+      display: block; width: 100%; height: 160px; margin-top: 30px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+    }
+
+    /* ---------- Indicators ---------- */
+    .indicator {
+      display: inline-block; width: 8px; height: 8px;
+      background: #333; border-radius: 50%;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+      transition: 0.1s;
+    }
+    .indicator.active {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-cyan);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      .chassis { margin: 10px; padding: 20px; }
+      h1 { font-size: 1.4rem; }
+      .xy { grid-template-columns: 1fr; }
+      .xy-sliders { flex-direction: row; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app" class="chassis">
+  <h1>Orbital Drone Fabric V3.1</h1>
+  
+  <div class="header-row">
+    <button id="startStop">Start Engine</button>
+    <button id="recordBtn" class="rec-btn">Record Output</button>
+    <div style="flex:1"></div>
+    <div style="width: 250px;">
+      <div class="control-group" style="margin-top: 0">
+        <label>Master Output <span class="val"></span></label>
+        <input id="masterVol" type="range" min="0.05" max="1" step="0.01" value="0.8">
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    
+    <section>
+      <h2 title="Drag the grid to morph between 4 saved snapshots. Smart Latching prevents manually tweaked sliders from morphing until you unlock them.">Scene Morph <span class="mini">(A–D)</span></h2>
+      <div class="xy">
+        <div class="xy-pad" id="xypad" tabindex="0" aria-label="Morph pad"></div>
+        <div class="xy-sliders">
+          <div class="control-group">
+            <label>X <span class="val"></span></label>
+            <input id="xyX" type="range" min="0" max="1" step="0.001" value="0.25">
+          </div>
+          <div class="control-group">
+            <label>Y <span class="val"></span></label>
+            <input id="xyY" type="range" min="0" max="1" step="0.001" value="0.25">
+          </div>
+          <button id="orbitBtn" class="mini-btn">Orbit: OFF</button>
+        </div>
+      </div>
+      <div class="row minirow" style="margin-top:15px;">
+        <button class="sceneBtn" data-scene="A">Save A</button>
+        <button class="sceneBtn" data-scene="B">Save B</button>
+        <button class="sceneBtn" data-scene="C">Save C</button>
+        <button class="sceneBtn" data-scene="D">Save D</button>
+        <button id="unlatchBtn" class="sceneBtn" style="border-color:var(--accent-cyan)">Unlock Params</button>
+        <button id="randomize" class="sceneBtn" style="border-color:var(--accent-purple)">Random</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 title="The primary drone engine powered by detuned sine and sawtooth waves.">Orbital Voices</h2>
+      <div class="control-group"><label>Base Pitch (Hz) <span class="val"></span></label><input id="baseHz" type="range" min="30" max="300" step="0.1" value="110"></div>
+      <div class="control-group"><label>Gravity (pull) <span class="val"></span></label><input id="gravity" type="range" min="0" max="1" step="0.001" value="0.35"></div>
+      <div class="control-group"><label>Orbit Speed (Hz) <span class="val"></span></label><input id="orbitSpeed" type="range" min="0.005" max="0.5" step="0.001" value="0.05"></div>
+      <div class="control-group"><label>Orbit Depth (cents) <span class="val"></span></label><input id="orbitDepth" type="range" min="0" max="120" step="1" value="35"></div>
+      <div class="control-group"><label>Stereo Width <span class="val"></span></label><input id="stereoWidth" type="range" min="0.1" max="2" step="0.01" value="1.2"></div>
+      <div class="control-group"><label>Tone Brightness <span class="val"></span></label><input id="toneBright" type="range" min="200" max="10000" step="1" value="1800"></div>
+      <div class="control-group"><label>Harmonics (Sine↔Saw) <span class="val"></span></label><input id="harmBlend" type="range" min="0" max="1" step="0.001" value="0.35"></div>
+      <div class="control-group"><label>Voice Count <span class="val"></span></label><input id="voiceCount" type="range" min="2" max="12" step="1" value="6"></div>
+    </section>
+
+    <section id="ratSection">
+      <h2 title="Generates rhythmic, tuned bursts of noise that snap to harmonious ratios.">Noise Rats <span id="ratIndicator" class="indicator"></span></h2>
+      <div class="control-group"><label>Rate (hits/sec) <span class="val"></span></label><input id="ratRate" type="range" min="0" max="40" step="0.1" value="0"></div>
+      <div class="control-group"><label>Repeats <span class="val"></span></label><input id="ratRepeats" type="range" min="1" max="6" step="1" value="1"></div>
+      <div class="control-group"><label>Brightness (Hz) <span class="val"></span></label><input id="ratBrightness" type="range" min="200" max="12000" step="1" value="2200"></div>
+      <div class="control-group"><label>Quantize (Scale Snap) <span class="val"></span></label><input id="ratQuantize" type="range" min="0" max="1" step="1" value="1"></div>
+      <div class="control-group"><label>Resonance (Q) <span class="val"></span></label><input id="ratQ" type="range" min="2" max="30" step="0.1" value="14"></div>
+      <div class="control-group"><label>Pan Width <span class="val"></span></label><input id="ratPan" type="range" min="0" max="1" step="0.01" value="0.6"></div>
+      <div class="control-group"><label>Mix Level <span class="val"></span></label><input id="ratMix" type="range" min="0" max="1" step="0.01" value="0.35"></div>
+      <div class="control-group"><label>Echo Feedback <span class="val"></span></label><input id="ratEcho" type="range" min="0" max="0.95" step="0.01" value="0.35"></div>
+      <div class="control-group"><label>Room Send <span class="val"></span></label><input id="ratRoom" type="range" min="0" max="1" step="0.01" value="0.50"></div>
+    </section>
+
+    <section>
+      <h2 title="A massive spatial delay network and convolution reverb.">Echo Room</h2>
+      <div class="control-group"><label>Reverb Size <span class="val"></span></label><input id="reverbSize" type="range" min="0.05" max="1" step="0.01" value="0.35"></div>
+      <div class="control-group"><label>Pre-Delay (ms) <span class="val"></span></label><input id="predelay" type="range" min="1" max="120" step="1" value="20"></div>
+      <div class="control-group"><label>Echo Time (s) <span class="val"></span></label><input id="echoTime" type="range" min="0.01" max="1.2" step="0.001" value="0.3"></div>
+      <div class="control-group"><label>Echo Feedback <span class="val"></span></label><input id="echoFb" type="range" min="0" max="0.9" step="0.001" value="0.25"></div>
+      <div class="control-group"><label>Echo Mix <span class="val"></span></label><input id="echoMix" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+      <div class="control-group"><label>Room Mix <span class="val"></span></label><input id="roomMix" type="range" min="0" max="1" step="0.01" value="0.35"></div>
+    </section>
+
+    <section>
+      <h2 title="Randomly shifts the pitch of individual voices to create chaotic movement.">Probability Dice</h2>
+      <div class="control-group"><label>Density (events/sec) <span class="val"></span></label><input id="density" type="range" min="0" max="8" step="0.01" value="1.2"></div>
+      <div class="control-group"><label>Chaos (0..1) <span class="val"></span></label><input id="chaos" type="range" min="0" max="1" step="0.001" value="0.25"></div>
+      <div class="control-group"><label>Pitch Spread (semis) <span class="val"></span></label><input id="pitchSpread" type="range" min="0" max="19" step="1" value="7"></div>
+      <div class="control-group"><label>Detune Range (cents) <span class="val"></span></label><input id="detuneRange" type="range" min="0" max="50" step="1" value="8"></div>
+    </section>
+
+    <section>
+      <h2 title="Final mixbus processing. Filters are capped to prevent full signal muting.">Output Chain</h2>
+      <div class="control-group"><label>Lowcut (Hz) <span class="val"></span></label><input id="lowcut" type="range" min="20" max="250" step="1" value="40"></div>
+      <div class="control-group"><label>Highcut (Hz) <span class="val"></span></label><input id="highcut" type="range" min="1500" max="16000" step="1" value="11000"></div>
+      <div class="control-group"><label>Saturation (Drive) <span class="val"></span></label><input id="driveAmt" type="range" min="0" max="100" step="1" value="20"></div>
+      <div class="control-group"><label>Limiter Threshold <span class="val"></span></label><input id="limitIn" type="range" min="-24" max="0" step="0.1" value="-6"></div>
+    </section>
+  </div>
+
+  <canvas id="scope" width="900" height="160"></canvas>
+
+  <footer class="minirow" style="margin-top:20px; justify-content:center;">
+    <span class="mini">Double-click sliders to reset. Drag pad or use "Orbit" for auto-motion. Smart Latched params won't morph until unlocked.</span>
+  </footer>
+</div>
+
+<script>
+// Orbital Drone Fabric V3.1 — Smart Latching Edition
+(() => {
+  'use strict';
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+
+  // ---- UI Map ----
+  const $ = (id) => document.getElementById(id);
+  const ui = {
+    startStop: $('startStop'), recordBtn: $('recordBtn'), masterVol: $('masterVol'),
+    
+    // XY
+    xyPad: $('xypad'), xyX: $('xyX'), xyY: $('xyY'), orbitBtn: $('orbitBtn'),
+    sceneBtns: Array.from(document.querySelectorAll('.sceneBtn:not(#unlatchBtn)')),
+    randomize: $('randomize'), unlatchBtn: $('unlatchBtn'),
+
+    // Voices
+    baseHz: $('baseHz'), gravity: $('gravity'), orbitSpeed: $('orbitSpeed'), orbitDepth: $('orbitDepth'),
+    stereoWidth: $('stereoWidth'), toneBright: $('toneBright'), harmBlend: $('harmBlend'), voiceCount: $('voiceCount'),
+
+    // Rats
+    ratSection: $('ratSection'), ratIndicator: $('ratIndicator'), ratRate: $('ratRate'), ratRepeats: $('ratRepeats'),
+    ratBrightness: $('ratBrightness'), ratQuantize: $('ratQuantize'), ratSpread: $('ratSpread'), ratQ: $('ratQ'),
+    ratPan: $('ratPan'), ratMix: $('ratMix'), ratEcho: $('ratEcho'), ratRoom: $('ratRoom'),
+
+    // Echo
+    reverbSize: $('reverbSize'), predelay: $('predelay'), echoTime: $('echoTime'), echoFb: $('echoFb'),
+    echoMix: $('echoMix'), roomMix: $('roomMix'),
+
+    // Dice
+    density: $('density'), chaos: $('chaos'), pitchSpread: $('pitchSpread'), detuneRange: $('detuneRange'),
+
+    // Output
+    lowcut: $('lowcut'), highcut: $('highcut'), driveAmt: $('driveAmt'), limitIn: $('limitIn'),
+    scope: $('scope')
+  };
+
+  // ---- Logic State ----
+  const overriddenParams = new Set();
+  let isOn = false;
+  let rafId = 0;
+  let diceTimer = 0;
+  let ratTimer = 0;
+  let isOrbiting = false;
+  let orbitAngle = 0;
+  let currentSoundX = 0.5;
+  let currentSoundY = 0.5;
+  let recorder = null;
+  let recChunks = [];
+
+  // ---- Helpers & Persistence ----
+  const num = (el, fallback) => {
+    if (!el) return fallback;
+    const n = el.valueAsNumber;
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a,x));
+  const clampHz = (hz) => Math.min(20000, Math.max(10, hz));
+
+  const safeSet = (param, value, timeConst=0.02) => {
+    const v = Number(value);
+    if (Number.isFinite(v)) {
+      if (typeof param.setValueAtTime === 'function') {
+        try {
+          param.linearRampToValueAtTime(v, ctx.currentTime + timeConst);
+        } catch(e) { param.value = v; }
+      } else {
+        param.value = v;
+      }
+    }
+  };
+
+  function updateDisplays() {
+    document.querySelectorAll('.control-group').forEach(group => {
+      const input = group.querySelector('input[type="range"]');
+      const valSpan = group.querySelector('.val');
+      if(input && valSpan) {
+        let v = Number(input.value);
+        if (['baseHz', 'toneBright', 'ratBrightness', 'lowcut', 'highcut', 'predelay', 'orbitDepth', 'ratQ', 'voiceCount', 'ratRepeats'].includes(input.id)) {
+          valSpan.textContent = v.toFixed(0);
+        } else if (input.id === 'driveAmt') {
+           valSpan.textContent = v.toFixed(0) + '%';
+        } else if (input.id === 'limitIn') {
+           valSpan.textContent = v.toFixed(1) + ' dB';
+        } else if (['xyX', 'xyY', 'echoTime', 'orbitSpeed', 'chaos'].includes(input.id)) {
+           valSpan.textContent = v.toFixed(3);
+        } else if (input.id === 'ratQuantize') {
+           valSpan.textContent = v === 1 ? 'ON' : 'OFF';
+        } else {
+           valSpan.textContent = v.toFixed(2);
+        }
+      }
+    });
+  }
+
+  const STORAGE_KEY = 'orbital_drone_v3_state';
+  function saveState() {
+    const state = {};
+    document.querySelectorAll('input[type=range]').forEach(el => state[el.id] = el.value);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+  
+  function loadState() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const state = JSON.parse(raw);
+      Object.keys(state).forEach(k => {
+        const el = document.getElementById(k);
+        if(el) el.value = state[k];
+      });
+      updateDisplays();
+    } catch(e) { console.warn('State load failed', e); }
+  }
+
+  document.querySelectorAll('input[type=range]').forEach(input => {
+    input.addEventListener('dblclick', () => {
+      const def = input.getAttribute('value');
+      if(def !== null) {
+        input.value = def;
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+    input.addEventListener('change', saveState);
+    input.addEventListener('mousedown', () => overriddenParams.add(input.id));
+    input.addEventListener('touchstart', () => overriddenParams.add(input.id));
+    input.addEventListener('input', () => { overriddenParams.add(input.id); updateDisplays(); });
+  });
+
+  ui.unlatchBtn.addEventListener('click', () => {
+    overriddenParams.clear();
+    const oldTxt = ui.unlatchBtn.textContent;
+    ui.unlatchBtn.textContent = "Unlocked!";
+    setTimeout(() => ui.unlatchBtn.textContent = oldTxt, 800);
+    // Force morph to snap to current X/Y
+    morphScenes(num(ui.xyX, 0.25), num(ui.xyY, 0.25));
+  });
+
+  loadState();
+
+  // ---- Audio Chain Setup ----
+  const masterIn = ctx.createGain(); safeSet(masterIn.gain, 0.6);
+  const toneBus  = ctx.createGain(); 
+  const texBus   = ctx.createGain(); 
+  const roomBus  = ctx.createGain(); 
+  const echoBus  = ctx.createGain(); 
+
+  const lowcut = ctx.createBiquadFilter(); lowcut.type='highpass'; 
+  const highcut= ctx.createBiquadFilter(); highcut.type='lowpass'; 
+
+  const saturator = ctx.createWaveShaper();
+  function makeDistCurve(amount) {
+    const k = amount, n_samples = 44100, curve = new Float32Array(n_samples), deg = Math.PI / 180;
+    for (let i = 0; i < n_samples; ++i) {
+      const x = i * 2 / n_samples - 1;
+      curve[i] = (3 + k) * x * 20 * deg / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
+  saturator.curve = makeDistCurve(num(ui.driveAmt, 20));
+
+  const echo = ctx.createDelay(1.2); 
+  const echoFb = ctx.createGain();   
+  echo.connect(echoFb).connect(echo);
+  echoBus.connect(echo);
+  const echoMix = ctx.createGain(); echo.connect(echoMix);
+
+  const convolver = ctx.createConvolver(); 
+  const preDelay = ctx.createDelay(0.2); 
+  roomBus.connect(preDelay).connect(convolver);
+
+  const split = ctx.createChannelSplitter(2);
+  const merge = ctx.createChannelMerger(2);
+  const gLtoM = ctx.createGain(); gLtoM.gain.value = 0.7071;
+  const gRtoM = ctx.createGain(); gRtoM.gain.value = 0.7071;
+  const mSum  = ctx.createGain(); 
+  const gLtoS = ctx.createGain(); gLtoS.gain.value = 0.7071;
+  const gRtoS = ctx.createGain(); gRtoS.gain.value = -0.7071;
+  const sSum  = ctx.createGain(); 
+  const sScale= ctx.createGain(); 
+  const mToL  = ctx.createGain(); mToL.gain.value = 0.7071;
+  const sToL  = ctx.createGain(); sToL.gain.value = 0.7071;
+  const mToR  = ctx.createGain(); mToR.gain.value = 0.7071;
+  const sToR  = ctx.createGain(); sToR.gain.value = -0.7071;
+
+  const limiter = ctx.createDynamicsCompressor();
+  safeSet(limiter.threshold, -1);
+  safeSet(limiter.ratio, 12);
+  safeSet(limiter.attack, 0.003);
+
+  const outputGate = ctx.createGain(); safeSet(outputGate.gain, 0);
+  const monitor = ctx.createGain(); 
+
+  const recordDest = ctx.createMediaStreamDestination();
+
+  masterIn.connect(lowcut).connect(highcut).connect(saturator);
+  saturator.connect(split);
+  split.connect(gLtoM,0); split.connect(gRtoM,1); gLtoM.connect(mSum); gRtoM.connect(mSum);
+  split.connect(gLtoS,0); split.connect(gRtoS,1); gLtoS.connect(sSum); gRtoS.connect(sSum); sSum.connect(sScale);
+  mSum.connect(mToL).connect(merge,0,0); sScale.connect(sToL).connect(merge,0,0);
+  mSum.connect(mToR).connect(merge,0,1); sScale.connect(sToR).connect(merge,0,1);
+  
+  toneBus.connect(masterIn);
+  texBus.connect(masterIn);
+  echoMix.connect(masterIn);
+  convolver.connect(masterIn);
+  
+  merge.connect(limiter).connect(outputGate).connect(monitor).connect(ctx.destination);
+  outputGate.connect(recordDest);
+
+  const noiseBuf = (() => {
+    const len = ctx.sampleRate * 2;
+    const b = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  })();
+
+  function makeImpulse(duration=2, decay=2){
+    const len = (ctx.sampleRate*duration)|0;
+    const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(let ch=0; ch<2; ch++){
+      const d = buf.getChannelData(ch);
+      for(let i=0;i<len;i++){ d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, decay); }
+    }
+    return buf;
+  }
+
+  // ---- Orbital Voices ----
+  const voices = [];
+  const voiceAPI = {
+    baseHz: 110, gravity: 0.35, orbitSpeed: 0.05, orbitDepthCents: 35,
+    stereoWidth: 1.2, brightnessHz: 1800, harmBlend: 0.35, count: 6
+  };
+
+  function makeVoice(index){
+    const mix = ctx.createGain(); safeSet(mix.gain, 1 / Math.max(1, voiceAPI.count));
+    const panPos = ((index/(Math.max(1,voiceAPI.count)-1)) * 2 - 1) * 0.8;
+    const pan = ctx.createStereoPanner(); safeSet(pan.pan, panPos);
+    
+    const lp  = ctx.createBiquadFilter(); lp.type='lowpass'; 
+    safeSet(lp.frequency, voiceAPI.brightnessHz);
+
+    const binauralDetune = panPos * 4; 
+
+    const oscSine = ctx.createOscillator(); oscSine.type='sine';   
+    const oscSaw  = ctx.createOscillator(); oscSaw.type='sawtooth'; 
+    const gSine = ctx.createGain(); const gSaw = ctx.createGain();
+
+    const phase = index * (Math.PI * 2 / Math.max(1, voiceAPI.count));
+    const lfo = ctx.createOscillator(); lfo.type='sine'; 
+    const detuneAmt = ctx.createGain(); 
+    const lfoDC = ctx.createConstantSource(); safeSet(lfoDC.offset, 0);
+    const sum = ctx.createGain();
+
+    lfo.connect(detuneAmt);
+    lfoDC.connect(sum);
+    detuneAmt.connect(sum);
+    sum.connect(oscSine.detune);
+    sum.connect(oscSaw.detune);
+
+    const breathLfo = ctx.createOscillator(); 
+    breathLfo.frequency.value = 0.05 + (Math.random()*0.02); 
+    const breathGain = ctx.createGain();
+    breathGain.gain.value = 300; 
+    breathLfo.connect(breathGain).connect(lp.frequency);
+    breathLfo.start();
+
+    const startAt = ctx.currentTime + 0.01;
+    const offset = phase / (2*Math.PI) / Math.max(0.001, voiceAPI.orbitSpeed);
+    try { lfo.start(startAt + offset); } catch(e){ lfo.start(); }
+    lfoDC.start();
+
+    oscSine.detune.value = binauralDetune;
+    oscSaw.detune.value = binauralDetune;
+
+    oscSine.connect(gSine).connect(mix);
+    oscSaw.connect(gSaw).connect(mix);
+    mix.connect(lp).connect(pan).connect(toneBus);
+
+    oscSine.start(); oscSaw.start();
+
+    return {
+      stop: () => { try{ oscSine.stop(); oscSaw.stop(); lfo.stop(); lfoDC.stop(); breathLfo.stop(); }catch(e){} },
+      nodes:{oscSine,oscSaw,lp,pan,gSine,gSaw,lfo,detuneAmt}
+    };
+  }
+
+  function rebuildVoices(n){
+    voices.forEach(v => v.stop && v.stop());
+    voices.length = 0;
+    for(let i=0;i<n;i++){ voices.push(makeVoice(i)); }
+    updateVoiceParams();
+  }
+
+  function updateVoiceParams() {
+    voiceAPI.baseHz = clampHz(num(ui.baseHz, 110));
+    voiceAPI.gravity = clamp(num(ui.gravity, 0.35));
+    voiceAPI.orbitSpeed = Math.max(0.005, num(ui.orbitSpeed, 0.05));
+    voiceAPI.orbitDepthCents = Math.max(0, num(ui.orbitDepth, 35));
+    voiceAPI.stereoWidth = num(ui.stereoWidth, 1.2);
+    voiceAPI.brightnessHz = clampHz(num(ui.toneBright, 1800));
+    voiceAPI.harmBlend = clamp(num(ui.harmBlend, 0.35));
+    
+    voices.forEach(v => {
+      safeSet(v.nodes.oscSine.frequency, voiceAPI.baseHz);
+      safeSet(v.nodes.oscSaw.frequency, voiceAPI.baseHz);
+      safeSet(v.nodes.lp.frequency, voiceAPI.brightnessHz);
+      safeSet(v.nodes.gSine.gain, 1 - voiceAPI.harmBlend);
+      safeSet(v.nodes.gSaw.gain, voiceAPI.harmBlend);
+      safeSet(v.nodes.lfo.frequency, voiceAPI.orbitSpeed);
+      safeSet(v.nodes.detuneAmt.gain, voiceAPI.orbitDepthCents);
+    });
+    safeSet(sScale.gain, voiceAPI.stereoWidth);
+  }
+
+  // ---- Noise Rats ----
+  const ratDry = ctx.createGain(); 
+  const ratEchoDelay = ctx.createDelay(1.5); safeSet(ratEchoDelay.delayTime, 0.25);
+  const ratEchoFB = ctx.createGain(); 
+  const ratEchoLP = ctx.createBiquadFilter(); ratEchoLP.type = 'lowpass'; safeSet(ratEchoLP.frequency, 4500);
+  ratEchoDelay.connect(ratEchoLP).connect(ratEchoFB).connect(ratEchoDelay);
+  ratEchoDelay.connect(texBus);
+  const ratRoomConv = ctx.createConvolver(); 
+  const ratRoomMix = ctx.createGain(); 
+  ratRoomMix.connect(ratRoomConv).connect(texBus);
+  ratDry.connect(texBus);
+  ratDry.connect(ratEchoDelay);
+  ratDry.connect(ratRoomMix);
+
+  const ratImpulse = ctx.createBufferSource(); ratImpulse.buffer = noiseBuf; ratImpulse.loop = true; try{ratImpulse.start();}catch(e){}
+  const RAT_BANDS = 6;
+  const rats = [];
+  for (let i=0;i<RAT_BANDS;i++){ 
+    const g = ctx.createGain(); safeSet(g.gain, 0);
+    const bp = ctx.createBiquadFilter(); bp.type='bandpass';
+    const pan = ctx.createStereoPanner(); 
+    ratImpulse.connect(g).connect(bp).connect(pan).connect(ratDry);
+    rats.push({g,bp,pan});
+  }
+
+  const PENTATONIC = [1, 32/27, 4/3, 3/2, 16/9, 2];
+  function getQuantizedFreq(targetHz) {
+    if (!num(ui.ratQuantize, 1)) return targetHz;
+    const base = voiceAPI.baseHz;
+    const ratio = targetHz / base;
+    let closest = 1, dist = Infinity;
+    [0.25, 0.5, 1, 2, 4, 8].forEach(oct => {
+      PENTATONIC.forEach(r => {
+        const check = r * oct;
+        const d = Math.abs(ratio - check);
+        if(d < dist) { dist = d; closest = check; }
+      });
+    });
+    return base * closest;
+  }
+
+  function tuneRats(){
+    const bright = clamp(num(ui.ratBrightness, 2200), 200, 12000);
+    const spread = clamp(num(ui.ratSpread, 1.2), 0.1, 2.0);
+    const Q = clamp(num(ui.ratQ, 14), 2, 30);
+    const mult = [0.5, 0.75, 1.0, 1.25, 1.6, 2.2];
+    for (let i=0;i<rats.length;i++){
+      const t = mult[i % mult.length];
+      const rawF = (bright * t) * spread;
+      const finalF = getQuantizedFreq(rawF);
+      safeSet(rats[i].bp.frequency, clampHz(finalF));
+      safeSet(rats[i].bp.Q, Q);
+    }
+    safeSet(ratDry.gain, num(ui.ratMix, 0.35));
+    safeSet(ratEchoFB.gain, Math.min(0.95, num(ui.ratEcho, 0.35)));
+    safeSet(ratRoomMix.gain, num(ui.ratRoom, 0.5));
+  }
+
+  function scheduleRat(){
+    clearTimeout(ratTimer);
+    const rate = clamp(num(ui.ratRate, 0), 0, 40);
+    if (rate <= 0) return;
+    
+    const interval = (1000 / rate) * (0.85 + Math.random()*0.3);
+    const repeats = Math.max(1, Math.round(num(ui.ratRepeats,1)));
+    const atk = 0.006 + Math.random()*0.004;
+    const dec = 0.08 + Math.random()*0.22;
+    const width = clamp(num(ui.ratPan, 0.6), 0, 1);
+    
+    if(ui.ratIndicator){
+        ui.ratIndicator.classList.add('active');
+        setTimeout(()=>ui.ratIndicator.classList.remove('active'), 100);
+    }
+
+    for (let k=0;k<repeats;k++){
+      const t = ctx.currentTime + (k * (interval/1000) * 0.22);
+      const hits = 1 + Math.floor(Math.random()*3);
+      for (let h=0; h<hits; h++){
+        const idx = Math.floor(Math.random()*rats.length);
+        const r = rats[idx];
+        try{
+          r.g.gain.cancelScheduledValues(t);
+          r.g.gain.setValueAtTime(0, t);
+          r.g.gain.linearRampToValueAtTime(1.0, t + atk);
+          r.g.gain.exponentialRampToValueAtTime(0.0001, t + atk + dec);
+        }catch(e){}
+        const p = (Math.random()*2-1)*width;
+        try{ r.pan.pan.setValueAtTime(p, t); }catch(e){ r.pan.pan.value = p; }
+      }
+    }
+    ratTimer = setTimeout(scheduleRat, interval);
+  }
+
+  // ---- Scene Morph & XY ----
+  function snapshotParams(){
+    return {
+      baseHz: num(ui.baseHz), gravity: num(ui.gravity), 
+      orbitDepth: num(ui.orbitDepth), stereoWidth: num(ui.stereoWidth), toneBright: num(ui.toneBright),
+      harmBlend: num(ui.harmBlend), roomMix: num(ui.roomMix),
+      echoTime: num(ui.echoTime), echoFb: num(ui.echoFb), echoMix: num(ui.echoMix),
+      ratRate: num(ui.ratRate), ratRepeats: num(ui.ratRepeats), ratBrightness: num(ui.ratBrightness),
+      ratSpread: num(ui.ratSpread), ratQ: num(ui.ratQ), ratPan: num(ui.ratPan),
+      ratMix: num(ui.ratMix), ratEcho: num(ui.ratEcho), ratRoom: num(ui.ratRoom),
+      driveAmt: num(ui.driveAmt)
+    };
+  }
+  
+  const scenes = { A: snapshotParams(), B: snapshotParams(), C: snapshotParams(), D: snapshotParams() };
+  const lerp = (a,b,t) => a + (b-a)*t;
+
+  function applyParams(p){
+    const set = (id, val) => { 
+        if(!overriddenParams.has(id)) {
+             const el = $(id); 
+             if(el) el.value = String(val);
+        }
+    };
+    
+    set('baseHz', p.baseHz); set('gravity', p.gravity);
+    set('orbitDepth', p.orbitDepth); set('stereoWidth', p.stereoWidth); set('toneBright', p.toneBright);
+    set('harmBlend', p.harmBlend);
+    set('roomMix', p.roomMix); set('echoTime', p.echoTime);
+    set('echoFb', p.echoFb); set('echoMix', p.echoMix);
+    set('driveAmt', p.driveAmt);
+    set('ratRate', p.ratRate); set('ratRepeats', p.ratRepeats); set('ratBrightness', p.ratBrightness);
+    set('ratSpread', p.ratSpread); set('ratQ', p.ratQ); set('ratPan', p.ratPan);
+    set('ratMix', p.ratMix); set('ratEcho', p.ratEcho); set('ratRoom', p.ratRoom);
+    
+    updateVoiceParams(); updateFX(); tuneRats(); scheduleRat();
+    updateDisplays();
+  }
+  
+  function updateFX() {
+    safeSet(roomBus.gain, clamp(num(ui.roomMix, 0.35)));
+    safeSet(echo.delayTime, clamp(num(ui.echoTime, 0.3),0.01,1.2));
+    safeSet(echoFb.gain, clamp(num(ui.echoFb, 0.25),0,0.9));
+    safeSet(echoMix.gain, clamp(num(ui.echoMix, 0.25)));
+    safeSet(lowcut.frequency, clamp(num(ui.lowcut, 40), 20, 250));
+    safeSet(highcut.frequency, clamp(num(ui.highcut, 11000), 1500, 16000));
+    safeSet(monitor.gain, Math.pow(10, clamp(num(ui.limitIn, -6), -24, 0)/20));
+    saturator.curve = makeDistCurve(num(ui.driveAmt, 20));
+    safeSet(preDelay.delayTime, clamp(num(ui.predelay, 20),1,120)/1000);
+    const size = clamp(num(ui.reverbSize, 0.35), 0.05, 1);
+    if(!convolver.buffer) convolver.buffer = makeImpulse(2+size*2, 2+size*3);
+  }
+
+  function morphScenes(x,y){
+    const A = scenes.A, B=scenes.B, C=scenes.C, D=scenes.D;
+    const p = {};
+    for(const k of Object.keys(A)){
+      const v0 = lerp(A[k], B[k], x);
+      const v1 = lerp(C[k], D[k], x);
+      p[k] = lerp(v0, v1, y);
+    }
+    applyParams(p);
+  }
+
+  // ---- XY Pad & Orbit ----
+  function drawPad(){
+    const centerX = clamp(Number(ui.xyX.value)||0);
+    const centerY = clamp(Number(ui.xyY.value)||0);
+    const activeX = isOrbiting ? currentSoundX : centerX;
+    const activeY = isOrbiting ? currentSoundY : centerY;
+
+    let grad = `radial-gradient(circle at ${activeX*100}% ${activeY*100}%, var(--accent-cyan) 0 5px, transparent 10px)`;
+    if(isOrbiting) {
+        grad += `, radial-gradient(circle at ${centerX*100}% ${centerY*100}%, rgba(255,255,255,0.2) 0 3px, transparent 4px)`;
+    }
+    ui.xyPad.style.backgroundImage = grad;
+  }
+  
+  function autoOrbitLoop() {
+    if(!isOrbiting || !isOn) return;
+    const speedHz = Math.max(0.005, num(ui.orbitSpeed, 0.05));
+    orbitAngle += (speedHz * Math.PI * 2) / 60;
+    
+    const cx = clamp(Number(ui.xyX.value)||0);
+    const cy = clamp(Number(ui.xyY.value)||0);
+    const radius = 0.25; 
+    
+    let newX = Math.max(0, Math.min(1, cx + Math.cos(orbitAngle) * radius));
+    let newY = Math.max(0, Math.min(1, cy + Math.sin(orbitAngle) * radius));
+    
+    currentSoundX = newX;
+    currentSoundY = newY;
+    
+    morphScenes(newX, newY);
+    drawPad();
+    
+    requestAnimationFrame(autoOrbitLoop);
+  }
+
+  (function initPad(){
+    const pad = ui.xyPad;
+    let dragging = false;
+    
+    function setFromEvent(e){
+      const rect = pad.getBoundingClientRect();
+      const x = clamp((e.clientX - rect.left)/rect.width, 0, 1);
+      const y = clamp((e.clientY - rect.top)/rect.height, 0, 1);
+      
+      ui.xyX.value = String(x); 
+      ui.xyY.value = String(y);
+      updateDisplays();
+      
+      if(!isOrbiting) {
+          currentSoundX = x; currentSoundY = y;
+          morphScenes(x,y); 
+      } 
+      drawPad();
+    }
+    
+    pad.addEventListener('pointerdown', (e)=>{ dragging=true; pad.setPointerCapture(e.pointerId); setFromEvent(e); });
+    pad.addEventListener('pointermove', (e)=>{ if(dragging) setFromEvent(e); });
+    pad.addEventListener('pointerup', (e)=>{ dragging=false; try{pad.releasePointerCapture(e.pointerId);}catch(_){ } });
+    
+    const onSliderMove = () => {
+        if(!isOrbiting) {
+            const x = clamp(Number(ui.xyX.value));
+            const y = clamp(Number(ui.xyY.value));
+            currentSoundX = x; currentSoundY = y;
+            morphScenes(x,y);
+        }
+        drawPad();
+        updateDisplays();
+    };
+    ui.xyX.addEventListener('input', onSliderMove);
+    ui.xyY.addEventListener('input', onSliderMove);
+    drawPad();
+  })();
+
+  // ---- Scope ----
+  const scope2d = ui.scope.getContext('2d');
+  const analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+  limiter.connect(analyser); 
+
+  function animateScope(){
+    cancelAnimationFrame(rafId);
+    const w = ui.scope.width, h = ui.scope.height;
+    const buf = new Uint8Array(analyser.fftSize);
+    
+    // Dynamic Gradient 
+    const scopeGrad = scope2d.createLinearGradient(0, 0, w, 0);
+    scopeGrad.addColorStop(0, '#8b5cf6');
+    scopeGrad.addColorStop(0.5, '#06b6d4');
+    scopeGrad.addColorStop(1, '#f43f5e');
+
+    function tick(){
+      rafId = requestAnimationFrame(tick);
+      if(isOrbiting) autoOrbitLoop();
+      
+      analyser.getByteTimeDomainData(buf);
+      scope2d.clearRect(0,0,w,h);
+      scope2d.strokeStyle = scopeGrad; 
+      scope2d.lineWidth = 2.5;
+      scope2d.shadowBlur = 8;
+      scope2d.shadowColor = '#06b6d4';
+      scope2d.beginPath();
+      const step = w / buf.length;
+      for (let i=0;i<buf.length;i++){
+        const v = (buf[i]-128)/128;
+        const y = h*0.5 + v*h*0.45;
+        if (i===0) scope2d.moveTo(0,y); else scope2d.lineTo(i*step,y);
+      }
+      scope2d.stroke();
+    }
+    tick();
+  }
+
+  // ---- Dice ----
+  function diceLoop(){
+    clearTimeout(diceTimer);
+    const density = num(ui.density, 0);
+    const chaos   = num(ui.chaos, 0.25);
+    if (density <= 0){ return; }
+    
+    const jitter = (Math.random()*0.5+0.75) * (1000/Math.max(0.001, density));
+    const v = voices[Math.floor(Math.random()*voices.length)];
+    
+    if (v){
+      const semis = Math.round((Math.random()*2-1) * num(ui.pitchSpread, 7));
+      const cents = (Math.random()*2-1) * num(ui.detuneRange, 8) * (1 + chaos*2);
+      const newHz = clampHz( voiceAPI.baseHz * Math.pow(2, semis/12) );
+      const t = ctx.currentTime;
+      v.nodes.oscSine.frequency.linearRampToValueAtTime(newHz, t + 0.25);
+      v.nodes.oscSaw.frequency.linearRampToValueAtTime(newHz, t + 0.25);
+      v.nodes.oscSine.detune.linearRampToValueAtTime(cents, t + 0.25);
+      v.nodes.oscSaw.detune.linearRampToValueAtTime(cents, t + 0.25);
+      v.nodes.oscSine.frequency.linearRampToValueAtTime(voiceAPI.baseHz, t + 1.25);
+      v.nodes.oscSaw.frequency.linearRampToValueAtTime(voiceAPI.baseHz, t + 1.25);
+      v.nodes.oscSine.detune.linearRampToValueAtTime(0, t + 1.25);
+      v.nodes.oscSaw.detune.linearRampToValueAtTime(0, t + 1.25);
+    }
+    diceTimer = setTimeout(diceLoop, jitter);
+  }
+
+  // ---- Recording ----
+  ui.recordBtn.addEventListener('click', () => {
+    if (ui.recordBtn.classList.contains('rec-active')) {
+      recorder.stop();
+      ui.recordBtn.classList.remove('rec-active');
+      ui.recordBtn.textContent = "Record Output";
+    } else {
+      recChunks = [];
+      try {
+        recorder = new MediaRecorder(recordDest.stream);
+        recorder.ondataavailable = e => recChunks.push(e.data);
+        recorder.onstop = () => {
+          const blob = new Blob(recChunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.download = `orbital-drone-${Date.now()}.webm`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { document.body.removeChild(a); window.URL.revokeObjectURL(url); }, 100);
+        };
+        recorder.start();
+        ui.recordBtn.classList.add('rec-active');
+        ui.recordBtn.textContent = "Stop & Save";
+      } catch(e) { alert("Recording not supported in this browser context."); }
+    }
+  });
+
+  // ---- Events ----
+  ui.startStop.addEventListener('click', async () => {
+    await ctx.resume();
+    isOn = !isOn;
+    ui.startStop.textContent = isOn ? 'Stop Engine' : 'Start Engine';
+    if (isOn){
+      rebuildVoices(voiceAPI.count);
+      setTimeout(() => safeSet(outputGate.gain, num(ui.masterVol, 0.8)), 50);
+      diceLoop();
+      animateScope();
+      scheduleRat();
+      if(isOrbiting) autoOrbitLoop();
+    } else {
+      safeSet(outputGate.gain, 0);
+      clearTimeout(diceTimer);
+      clearTimeout(ratTimer);
+      cancelAnimationFrame(rafId);
+      voices.forEach(v => v.stop && v.stop());
+    }
+  });
+
+  ui.orbitBtn.addEventListener('click', () => {
+    isOrbiting = !isOrbiting;
+    ui.orbitBtn.textContent = isOrbiting ? "Orbit: ON" : "Orbit: OFF";
+    if(isOn && isOrbiting) autoOrbitLoop();
+    drawPad();
+  });
+
+  const paramEvents = [
+    ['masterVol', ()=>safeSet(outputGate.gain, isOn ? num(ui.masterVol) : 0)],
+    ['baseHz', updateVoiceParams], ['gravity', updateVoiceParams], ['orbitSpeed', updateVoiceParams],
+    ['orbitDepth', updateVoiceParams], ['stereoWidth', updateVoiceParams], 
+    ['toneBright', updateVoiceParams], ['harmBlend', updateVoiceParams],
+    ['roomMix', updateFX], ['echoTime', updateFX], ['echoFb', updateFX], ['echoMix', updateFX],
+    ['predelay', updateFX], ['reverbSize', updateFX], ['lowcut', updateFX], ['highcut', updateFX],
+    ['limitIn', updateFX], ['driveAmt', updateFX],
+    ['ratMix', tuneRats], ['ratEcho', tuneRats], ['ratRoom', tuneRats], 
+    ['ratBrightness', tuneRats], ['ratSpread', tuneRats], ['ratQ', tuneRats], ['ratQuantize', tuneRats],
+    ['density', diceLoop]
+  ];
+  paramEvents.forEach(([id, fn]) => ui[id] && ui[id].addEventListener('input', fn));
+
+  ui.ratRate.addEventListener('input', scheduleRat);
+  ui.ratRepeats.addEventListener('input', scheduleRat);
+  ui.voiceCount.addEventListener('input', () => { 
+    voiceAPI.count = Math.max(2, Math.min(12, Math.round(num(ui.voiceCount, 6)))); 
+    if(isOn) rebuildVoices(voiceAPI.count); 
+  });
+
+  ui.sceneBtns.forEach(btn => { 
+    btn.addEventListener('click', () => { 
+      overriddenParams.clear();
+      scenes[btn.dataset.scene] = snapshotParams(); 
+      const oldTxt = btn.textContent;
+      btn.textContent = "Saved!";
+      setTimeout(()=>btn.textContent=oldTxt, 600);
+    }); 
+  });
+  
+  ui.randomize.addEventListener('click', () => {
+    overriddenParams.clear(); 
+    ui.baseHz.value = (40 + Math.random()*180).toFixed(1);
+    ui.toneBright.value = (400 + Math.random()*7000).toFixed(0);
+    ui.ratRate.value = (Math.random()*6).toFixed(1);
+    ui.driveAmt.value = (Math.random()*60).toFixed(0);
+    applyParams(snapshotParams());
+  });
+
+  // Default Init
+  rebuildVoices(voiceAPI.count);
+  applyParams(snapshotParams());
+  updateDisplays(); // Initial render of values
+
+})();
+</script>
+</body>
+</html>
